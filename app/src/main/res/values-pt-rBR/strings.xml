@@ -58,4 +58,5 @@
     <string name="detalhe_nota_label">Sua nota</string>
     <string name="detalhe_sem_nota">Sem nota</string>
     <string name="detalhe_nota_valor">%1$.1f / 5</string>
+    <string name="games_qtd_fmt">%d jogos</string>
 </resources>

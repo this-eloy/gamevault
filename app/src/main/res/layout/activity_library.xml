@@ -139,6 +139,19 @@
         app:layout_constraintTop_toBottomOf="@id/chipGroupFiltro"
         app:spanCount="2" />
 
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+        android:id="@+id/fabCatalogar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="16dp"
+        android:text="@string/catalogar_jogo"
+        android:textColor="@color/cor_sobre_primaria"
+        app:backgroundTint="@color/cor_primaria"
+        app:icon="@drawable/ic_add"
+        app:iconTint="@color/cor_sobre_primaria"
+        app:layout_constraintBottom_toTopOf="@id/dividerBottomNav"
+        app:layout_constraintEnd_toEndOf="parent" />
+
     <View
         android:id="@+id/dividerBottomNav"
         android:layout_width="0dp"

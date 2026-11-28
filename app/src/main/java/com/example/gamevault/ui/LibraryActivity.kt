@@ -5,7 +5,7 @@ import android.os.Bundle
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
-import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.GridLayoutManager
 import com.example.gamevault.BuildConfig
 import com.example.gamevault.R
 import com.example.gamevault.adapter.GameAdapter
@@ -16,12 +16,20 @@ import com.example.gamevault.model.Game
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import androidx.core.widget.doAfterTextChanged
 
+private enum class RatingFilter { ALL, RATED, UNRATED }
 class LibraryActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityLibraryBinding
     private lateinit var adapter: GameAdapter
     private val dao by lazy { AppDatabase.get(this).gameDao() }
+
+    private var allGames: List<Game> = emptyList()
+    private var filter = RatingFilter.ALL
+    private var query = ""
+
+    private fun Game.hasRating() = (rating ?: 0f) > 0f
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -33,12 +41,37 @@ class LibraryActivity : AppCompatActivity() {
             intent.putExtra(DetailActivity.EXTRA_GAME_ID, game.id)
             startActivity(intent)
         }
-        binding.recyclerGames.layoutManager = LinearLayoutManager(this)
+        binding.recyclerGames.layoutManager = GridLayoutManager(this, 3)
         binding.recyclerGames.adapter = adapter
 
         binding.btnSync.setOnClickListener { syncFromSteam() }
 
-        setupBottomNav() // <- faltava
+        binding.btnSync.setOnClickListener { syncFromSteam() }
+
+        // botao catalogar um jogo
+        binding.fabCatalogar.setOnClickListener {
+            CatalogGameBottomSheet().show(supportFragmentManager, "catalogar")
+        }
+        // quando adiciona um jogo, recarrega a lista
+        supportFragmentManager.setFragmentResultListener(
+            CatalogGameBottomSheet.RESULT_KEY, this
+        ) { _, _ -> loadGames() }
+
+        binding.etBuscar.doAfterTextChanged {
+            query = it?.toString().orEmpty().trim()
+            applyFilters()
+        }
+
+        binding.chipGroupFiltro.setOnCheckedStateChangeListener { _, checkedIds ->
+            filter = when (checkedIds.firstOrNull()) {
+                R.id.chipAvaliados -> RatingFilter.RATED
+                R.id.chipSemNota -> RatingFilter.UNRATED
+                else -> RatingFilter.ALL
+            }
+            applyFilters()
+        }
+
+        setupBottomNav()
     }
 
     override fun onResume() {
@@ -46,7 +79,7 @@ class LibraryActivity : AppCompatActivity() {
         loadGames()
     }
 
-    // <- faltava essa função inteira
+
     private fun setupBottomNav() {
         binding.bottomNavigation.selectedItemId = R.id.nav_biblioteca
         binding.bottomNavigation.setOnItemSelectedListener { item ->
@@ -63,8 +96,23 @@ class LibraryActivity : AppCompatActivity() {
 
     private fun loadGames() {
         lifecycleScope.launch {
-            adapter.submitList(dao.getAll())
+            allGames = dao.getAll()
+            applyFilters()
         }
+    }
+
+    private fun applyFilters() {
+        val filtered = allGames.filter { game ->
+            val passesFilter = when (filter) {
+                RatingFilter.ALL -> true
+                RatingFilter.RATED -> game.hasRating()
+                RatingFilter.UNRATED -> !game.hasRating()
+            }
+            val passesQuery = query.isEmpty() || game.name.contains(query, ignoreCase = true)
+            passesFilter && passesQuery
+        }
+        adapter.submitList(filtered)
+        binding.tvContagemJogos.text = getString(R.string.games_qtd_fmt, filtered.size)
     }
 
     private fun syncFromSteam() {
