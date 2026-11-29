@@ -7,11 +7,12 @@
     <color name="verde_agua_claro">#FFABCCBD</color>
     <color name="vermelho">#FFE32F21</color>
 
-    <color name="fundo">#FFF4F0E8</color>
-    <color name="superficie">#FFFFFFFF</color>
     <color name="texto_primario">#FF181619</color>
-    <color name="texto_secundario">#FF5A5550</color>
-    <color name="borda">#FFD6CFC2</color>
+    <color name="fundo">@color/creme</color>
+    <color name="superficie">@color/creme</color>
+    <color name="texto_secundario">#B3181619</color>
+    <color name="borda">#33181619</color>
+
     <color name="cor_primaria">#FF7DBEB8</color>
     <color name="cor_sobre_primaria">#FF181619</color>
     <color name="cor_secundaria">#FFE32F21</color>

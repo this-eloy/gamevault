@@ -1,4 +1,18 @@
 <resources>
-    <!-- Tema padrão do projeto Android Studio, sem personalizações de cor. -->
-    <style name="Theme.GameVault" parent="Theme.Material3.DayNight.NoActionBar" />
+    <style name="Theme.GameVault" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/verde_agua</item>
+        <item name="colorOnPrimary">@color/preto</item>
+        <item name="colorSecondary">@color/vermelho</item>
+        <item name="colorOnSecondary">@color/creme</item>
+        <item name="android:colorBackground">@color/preto</item>
+        <item name="colorSurface">@color/preto</item>
+        <item name="colorOnSurface">@color/creme</item>
+        <item name="colorOnSurfaceVariant">@color/verde_agua_claro</item>
+        <item name="colorOutline">@color/texto_secundario</item>
+        <item name="colorError">@color/vermelho</item>
+        <item name="android:statusBarColor">@color/preto</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="colorSecondaryContainer">@color/verde_agua</item>
+        <item name="colorOnSecondaryContainer">@color/preto</item>
+    </style>
 </resources>

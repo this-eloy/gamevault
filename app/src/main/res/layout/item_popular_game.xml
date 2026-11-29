@@ -36,6 +36,15 @@
             app:layout_constraintStart_toStartOf="@id/imgPopular"
             app:layout_constraintTop_toTopOf="@id/imgPopular" />
 
+        <View
+            android:id="@+id/viewGradienteMeta"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_gradiente_meta"
+            app:layout_constraintBottom_toBottomOf="@id/imgPopular"
+            app:layout_constraintEnd_toEndOf="@id/imgPopular"
+            app:layout_constraintStart_toStartOf="@id/imgPopular" />
+
         <TextView
             android:id="@+id/txtPopularName"
             android:layout_width="0dp"

@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="fundo">#FF181619</color>
-    <color name="superficie">#FF232025</color>
+    <color name="fundo">@color/preto</color>
+    <color name="superficie">@color/preto</color>
     <color name="texto_primario">#FFE4DED0</color>
-    <color name="texto_secundario">#FFB9B2A5</color>
-    <color name="borda">#FF3A363B</color>
+    <color name="texto_secundario">#B3E4DED0</color>
+    <color name="borda">#33E4DED0</color>
+
     <color name="cor_primaria">#FF7DBEB8</color>
     <color name="cor_sobre_primaria">#FF181619</color>
     <color name="cor_secundaria">#FFE32F21</color>

@@ -31,8 +31,14 @@ class PopularGameAdapter(
             ?: game.large_capsule_image
             ?: steamHeaderUrl(game.id)
 
-        holder.binding.imgPopular.load(cover) {
-            error(R.mipmap.gamevault_logo_foreground)
+        val portrait = "https://cdn.cloudflare.steamstatic.com/steam/apps/${game.id}/library_600x900.jpg"
+        holder.binding.imgPopular.load(portrait) {
+            crossfade(true)
+            listener(onError = { _, _ ->
+                holder.binding.imgPopular.load(cover) {
+                    error(R.mipmap.gamevault_logo_foreground)
+                }
+            })
         }
         holder.binding.txtPopularName.text = game.name.orEmpty()
 
