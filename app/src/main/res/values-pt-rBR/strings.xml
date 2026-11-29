@@ -103,4 +103,22 @@
     <string name="buscar_erro">Não foi possível carregar os jogos. Verifique sua conexão.</string>
     <string name="buscar_vazio">Nenhum jogo disponível no momento.</string>
     <string name="buscar_tentar_novamente">Tentar novamente</string>
+
+    <string name="onboarding_titulo">Bem-vindo ao GameVault</string>
+    <string name="onboarding_subtitulo">Conte como podemos te chamar e seu Steam ID para sincronizar sua biblioteca.</string>
+    <string name="onboarding_nome_hint">Como podemos te chamar?</string>
+    <string name="onboarding_nome_obrigatorio">Informe um nome</string>
+    <string name="onboarding_steam_id_hint">Steam ID (ID64)</string>
+    <string name="onboarding_steam_id_helper">Número de 17 dígitos do endereço do seu perfil na Steam</string>
+    <string name="onboarding_steam_id_invalido">Informe um Steam ID válido de 17 dígitos</string>
+    <string name="onboarding_comecar">Começar</string>
+    <string name="onboarding_agora_nao">Agora não</string>
+    <string name="onboarding_erro">Não foi possível salvar. Tente novamente.</string>
+
+    <string name="perfil_steam_id_fmt">Steam ID: %1$s</string>
+    <string name="perfil_sem_steam_id">Steam ID não configurado</string>
+
+    <string name="sync_sem_steam_id_titulo">Steam ID necessário</string>
+    <string name="sync_sem_steam_id_mensagem">Configure seu Steam ID no perfil para sincronizar seus jogos.</string>
+    <string name="sync_configurar">Configurar</string>
 </resources>

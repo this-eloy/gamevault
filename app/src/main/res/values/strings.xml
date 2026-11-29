@@ -103,4 +103,22 @@
     <string name="buscar_erro">Could not load games. Check your connection.</string>
     <string name="buscar_vazio">No games available right now.</string>
     <string name="buscar_tentar_novamente">Try again</string>
+
+    <string name="onboarding_titulo">Welcome to GameVault</string>
+    <string name="onboarding_subtitulo">Tell us what to call you and your Steam ID to sync your library.</string>
+    <string name="onboarding_nome_hint">What should we call you?</string>
+    <string name="onboarding_nome_obrigatorio">Enter a name</string>
+    <string name="onboarding_steam_id_hint">Steam ID (ID64)</string>
+    <string name="onboarding_steam_id_helper">17-digit number from your Steam profile URL</string>
+    <string name="onboarding_steam_id_invalido">Enter a valid 17-digit Steam ID</string>
+    <string name="onboarding_comecar">Start</string>
+    <string name="onboarding_agora_nao">Not now</string>
+    <string name="onboarding_erro">Could not save. Try again.</string>
+
+    <string name="perfil_steam_id_fmt">Steam ID: %1$s</string>
+    <string name="perfil_sem_steam_id">Steam ID not configured</string>
+
+    <string name="sync_sem_steam_id_titulo">Steam ID needed</string>
+    <string name="sync_sem_steam_id_mensagem">Configure your Steam ID in your profile to sync your games.</string>
+    <string name="sync_configurar">Configure</string>
 </resources>

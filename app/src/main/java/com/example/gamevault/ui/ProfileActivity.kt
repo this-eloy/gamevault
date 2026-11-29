@@ -10,6 +10,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
+import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -17,6 +18,7 @@ import coil.load
 import com.example.gamevault.R
 import com.example.gamevault.adapter.ProfileGameAdapter
 import com.example.gamevault.data.AppDatabase
+import com.example.gamevault.data.UserSettings
 import com.example.gamevault.databinding.ActivityProfileBinding
 import com.example.gamevault.model.Game
 import com.example.gamevault.model.Profile
@@ -29,12 +31,15 @@ class ProfileActivity : AppCompatActivity() {
 
     companion object {
         private const val PREVIEW_LIMIT = 20
+        const val EXTRA_OPEN_STEAM_ID_EDIT = "open_steam_id_edit"
     }
 
     private lateinit var binding: ActivityProfileBinding
     private val db by lazy { AppDatabase.get(this) }
+    private val settings by lazy { UserSettings(this) }
 
     private var profile = Profile()
+    private var steamId = ""
     private val catalogAdapter = ProfileGameAdapter { openDetail(it) }
     private val steamAdapter = ProfileGameAdapter { openDetail(it) }
     private val naoSteamAdapter = ProfileGameAdapter { openDetail(it) }
@@ -73,6 +78,7 @@ class ProfileActivity : AppCompatActivity() {
         binding.cardAvatar.setOnClickListener { openPicker() }
         binding.btnAlterarFoto.setOnClickListener { openPicker() }
         binding.btnSalvarPerfil.setOnClickListener { saveProfile() }
+        binding.etSteamId.doAfterTextChanged { binding.layoutSteamId.error = null }
 
         setEditMode(false)
         binding.headerCatalogados.setOnClickListener { openList(Game.SOURCE_MANUAL) }
@@ -121,8 +127,16 @@ class ProfileActivity : AppCompatActivity() {
     private fun loadProfile() {
         lifecycleScope.launch {
             profile = db.profileDao().get() ?: Profile()
+            steamId = settings.steamId
             bindProfileViews()
             showPhoto()
+
+            if (intent.getBooleanExtra(EXTRA_OPEN_STEAM_ID_EDIT, false)) {
+                intent.removeExtra(EXTRA_OPEN_STEAM_ID_EDIT)
+                setEditMode(true)
+                binding.etSteamId.requestFocus()
+                binding.etSteamId.setSelection(binding.etSteamId.text?.length ?: 0)
+            }
         }
     }
 
@@ -131,9 +145,21 @@ class ProfileActivity : AppCompatActivity() {
         binding.etDescricao.setText(profile.description)
         binding.tvNome.text = profile.name.ifBlank { getString(R.string.perfil_sem_nome) }
         binding.tvDescricao.text = profile.description.ifBlank { getString(R.string.perfil_sem_descricao) }
+        binding.etSteamId.setText(steamId)
+        binding.tvSteamId.text = if (steamId.isBlank()) {
+            getString(R.string.perfil_sem_steam_id)
+        } else {
+            getString(R.string.perfil_steam_id_fmt, steamId)
+        }
     }
 
     private fun saveProfile() {
+        val newSteamId = binding.etSteamId.text?.toString().orEmpty().trim()
+        if (newSteamId.isNotBlank() && !UserSettings.isValidSteamId(newSteamId)) {
+            binding.layoutSteamId.error = getString(R.string.onboarding_steam_id_invalido)
+            return
+        }
+
         val updated = profile.copy(
             name = binding.etNome.text?.toString().orEmpty().trim(),
             description = binding.etDescricao.text?.toString().orEmpty().trim()
@@ -141,6 +167,8 @@ class ProfileActivity : AppCompatActivity() {
         lifecycleScope.launch {
             db.profileDao().save(updated)
             profile = updated
+            steamId = newSteamId
+            settings.steamId = newSteamId
             bindProfileViews()
             setEditMode(false)
             Toast.makeText(this@ProfileActivity, R.string.perfil_salvo, Toast.LENGTH_SHORT).show()

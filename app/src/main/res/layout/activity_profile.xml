@@ -120,6 +120,15 @@
                             android:gravity="center"
                             android:textColor="@color/texto_secundario"
                             android:textSize="14sp" />
+
+                        <TextView
+                            android:id="@+id/tvSteamId"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:gravity="center"
+                            android:textColor="@color/texto_secundario"
+                            android:textSize="12sp" />
                     </LinearLayout>
 
                     <LinearLayout
@@ -193,6 +202,36 @@
                                 android:minLines="3"
                                 android:textColor="@color/texto_primario"
                                 android:textSize="15sp" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/layoutSteamId"
+                            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:hint="@string/onboarding_steam_id_hint"
+                            android:textColorHint="@color/texto_secundario"
+                            app:boxCornerRadiusBottomEnd="12dp"
+                            app:boxCornerRadiusBottomStart="12dp"
+                            app:boxCornerRadiusTopEnd="12dp"
+                            app:boxCornerRadiusTopStart="12dp"
+                            app:boxStrokeColor="@color/cor_primaria"
+                            app:endIconMode="clear_text"
+                            app:endIconTint="@color/texto_secundario"
+                            app:hintTextColor="@color/texto_secundario">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/etSteamId"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:imeOptions="actionDone"
+                                android:inputType="number"
+                                android:maxLength="17"
+                                android:maxLines="1"
+                                android:textColor="@color/texto_primario"
+                                android:textSize="15sp" />
+
                         </com.google.android.material.textfield.TextInputLayout>
 
                         <LinearLayout

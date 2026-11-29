@@ -1,164 +1,129 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
+<ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/fundo">
+    android:background="@color/fundo"
+    android:fillViewport="true">
 
-    <TextView
-        android:id="@+id/tvTituloBiblioteca"
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="16dp"
-        android:text="Biblioteca"
-        android:textColor="@color/texto_primario"
-        android:textSize="24sp"
-        android:textStyle="bold"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingHorizontal="24dp"
+        android:paddingVertical="32dp">
 
-    <TextView
-        android:id="@+id/tvContagemJogos"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="10dp"
-        android:text="8 jogos"
-        android:textColor="@color/texto_secundario"
-        android:textSize="14sp"
-        app:layout_constraintBaseline_toBaselineOf="@id/tvTituloBiblioteca"
-        app:layout_constraintStart_toEndOf="@id/tvTituloBiblioteca" />
+        <ImageView
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:importantForAccessibility="no"
+            android:src="@mipmap/gamevault_logo_foreground" />
 
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnSync"
-        android:layout_width="wrap_content"
-        android:layout_height="40dp"
-        android:layout_marginEnd="16dp"
-        android:insetTop="0dp"
-        android:insetBottom="0dp"
-        android:paddingHorizontal="14dp"
-        android:text="@string/sync_steam"
-        android:textAllCaps="false"
-        android:textColor="@color/cor_sobre_primaria"
-        android:textSize="12sp"
-        android:textStyle="bold"
-        app:backgroundTint="@color/cor_primaria"
-        app:cornerRadius="10dp"
-        app:layout_constraintBottom_toBottomOf="@id/tvTituloBiblioteca"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@id/tvTituloBiblioteca" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:gravity="center"
+            android:text="@string/onboarding_titulo"
+            android:textColor="@color/texto_primario"
+            android:textSize="24sp"
+            android:textStyle="bold" />
 
-    <EditText
-        android:id="@+id/etBuscar"
-        android:layout_width="0dp"
-        android:layout_height="48dp"
-        android:layout_marginHorizontal="16dp"
-        android:layout_marginTop="16dp"
-        android:background="@drawable/bg_busca"
-        android:hint="Buscar na biblioteca"
-        android:imeOptions="actionSearch"
-        android:inputType="text"
-        android:maxLines="1"
-        android:paddingHorizontal="16dp"
-        android:textColor="@color/texto_primario"
-        android:textColorHint="@color/texto_secundario"
-        android:textSize="14sp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tvTituloBiblioteca" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:text="@string/onboarding_subtitulo"
+            android:textColor="@color/texto_secundario"
+            android:textSize="14sp" />
 
-    <com.google.android.material.chip.ChipGroup
-        android:id="@+id/chipGroupFiltro"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="16dp"
-        android:layout_marginTop="12dp"
-        app:chipSpacingHorizontal="8dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/etBuscar"
-        app:selectionRequired="true"
-        app:singleSelection="true">
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/layoutNome"
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:hint="@string/onboarding_nome_hint"
+            app:boxCornerRadiusBottomEnd="12dp"
+            app:boxCornerRadiusBottomStart="12dp"
+            app:boxCornerRadiusTopEnd="12dp"
+            app:boxCornerRadiusTopStart="12dp"
+            app:boxStrokeColor="@color/cor_primaria"
+            app:endIconMode="clear_text"
+            app:endIconTint="@color/texto_secundario"
+            app:hintTextColor="@color/texto_secundario"
+            app:startIconDrawable="@drawable/ic_perfil"
+            app:startIconTint="@color/cor_primaria">
 
-        <com.google.android.material.chip.Chip
-            android:id="@+id/chipTodos"
-            style="@style/Widget.MaterialComponents.Chip.Choice"
-            android:layout_width="wrap_content"
-            android:layout_height="44dp"
-            android:checked="true"
-            android:text="Todos"
-            android:textColor="@color/selector_chip_texto"
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etNome"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:imeOptions="actionNext"
+                android:inputType="textPersonName|textCapWords"
+                android:maxLength="30"
+                android:maxLines="1"
+                android:textColor="@color/texto_primario"
+                android:textSize="15sp" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/layoutSteamId"
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:hint="@string/onboarding_steam_id_hint"
+            app:boxCornerRadiusBottomEnd="12dp"
+            app:boxCornerRadiusBottomStart="12dp"
+            app:boxCornerRadiusTopEnd="12dp"
+            app:boxCornerRadiusTopStart="12dp"
+            app:boxStrokeColor="@color/cor_primaria"
+            app:endIconMode="clear_text"
+            app:endIconTint="@color/texto_secundario"
+            app:helperText="@string/onboarding_steam_id_helper"
+            app:helperTextTextColor="@color/texto_secundario"
+            app:hintTextColor="@color/texto_secundario">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etSteamId"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:imeOptions="actionDone"
+                android:inputType="number"
+                android:maxLength="17"
+                android:maxLines="1"
+                android:textColor="@color/texto_primario"
+                android:textSize="15sp" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnComecar"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="24dp"
+            android:text="@string/onboarding_comecar"
+            android:textAllCaps="false"
+            android:textColor="@color/cor_sobre_primaria"
             android:textStyle="bold"
-            app:chipBackgroundColor="@color/selector_chip_fundo"
-            app:chipCornerRadius="12dp"
-            app:chipStrokeColor="@color/borda"
-            app:chipStrokeWidth="1dp" />
+            app:backgroundTint="@color/cor_primaria"
+            app:cornerRadius="12dp" />
 
-        <com.google.android.material.chip.Chip
-            android:id="@+id/chipAvaliados"
-            style="@style/Widget.MaterialComponents.Chip.Choice"
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnAgoraNao"
+            style="@style/Widget.Material3.Button.TextButton"
             android:layout_width="wrap_content"
-            android:layout_height="44dp"
-            android:text="Avaliados"
-            android:textColor="@color/selector_chip_texto"
-            android:textStyle="bold"
-            app:chipBackgroundColor="@color/selector_chip_fundo"
-            app:chipCornerRadius="12dp"
-            app:chipStrokeColor="@color/borda"
-            app:chipStrokeWidth="1dp" />
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/onboarding_agora_nao"
+            android:textAllCaps="false"
+            android:textColor="@color/texto_secundario" />
 
-        <com.google.android.material.chip.Chip
-            android:id="@+id/chipSemNota"
-            style="@style/Widget.MaterialComponents.Chip.Choice"
-            android:layout_width="wrap_content"
-            android:layout_height="44dp"
-            android:text="Sem nota"
-            android:textColor="@color/selector_chip_texto"
-            android:textStyle="bold"
-            app:chipBackgroundColor="@color/selector_chip_fundo"
-            app:chipCornerRadius="12dp"
-            app:chipStrokeColor="@color/borda"
-            app:chipStrokeWidth="1dp" />
+    </LinearLayout>
 
-    </com.google.android.material.chip.ChipGroup>
-
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/recyclerGames"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:layout_marginTop="12dp"
-        android:clipToPadding="false"
-        android:paddingHorizontal="10dp"
-        android:paddingBottom="16dp"
-        app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
-        app:layout_constraintBottom_toTopOf="@id/dividerBottomNav"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/chipGroupFiltro"
-        app:spanCount="2" />
-
-    <View
-        android:id="@+id/dividerBottomNav"
-        android:layout_width="0dp"
-        android:layout_height="1dp"
-        android:background="@color/borda"
-        app:layout_constraintBottom_toTopOf="@id/bottomNavigation"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
-
-    <com.google.android.material.bottomnavigation.BottomNavigationView
-        android:id="@+id/bottomNavigation"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:background="@color/superficie"
-        app:itemActiveIndicatorStyle="@null"
-        app:itemIconTint="@color/selector_bottom_nav"
-        app:itemTextColor="@color/selector_bottom_nav"
-        app:labelVisibilityMode="labeled"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:menu="@menu/menu_bottom_nav" />
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>
