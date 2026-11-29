@@ -4,6 +4,17 @@ Aplicativo Android para gerenciar coleções de jogos, inspirado no [Backloggd](
 
 ---
 
+## Telas do aplicativo
+
+<p align="center">
+  <img src="screenshots/biblioteca.png" width="23%" alt="Biblioteca" />
+  <img src="screenshots/buscar.png" width="23%" alt="Busca" />
+  <img src="screenshots/jogo.png" width="23%" alt="Detalhes do Jogo" />
+  <img src="screenshots/perfil.png" width="23%" alt="Perfil" />
+</p>
+
+---
+
 ## Sobre o projeto
 
 O **Gerenciador de Jogos** permite que o usuário organize a própria biblioteca, catalogue jogos, avalie cada um deles e acompanhe tudo em um perfil personalizado.
