@@ -4,6 +4,7 @@ import android.widget.ImageView
 import androidx.lifecycle.findViewTreeLifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import coil.load
+import com.example.gamevault.R
 import com.example.gamevault.data.AppDatabase
 import com.example.gamevault.data.SteamStoreClient
 import com.example.gamevault.model.Game
@@ -19,7 +20,7 @@ fun ImageView.loadCover(game: Game) {
     val portrait = game.appId?.let {
         "https://cdn.cloudflare.steamstatic.com/steam/apps/$it/library_600x900.jpg"
     }
-    load(portrait ?: game.imageUri) {
+    load(portrait ?: game.imageUri ?: R.mipmap.gamevault_logo_foreground) {
         crossfade(true)
         listener(onError = { _, _ -> loadSavedHeader(game) })
     }
@@ -27,7 +28,7 @@ fun ImageView.loadCover(game: Game) {
 
 private fun ImageView.loadSavedHeader(game: Game) {
     if (tag != game.id) return
-    load(game.imageUri) {
+    load(game.imageUri ?: R.mipmap.gamevault_logo_foreground) {
         listener(onError = { _, _ -> refreshFromStore(game) })
     }
 }

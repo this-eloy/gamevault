@@ -14,8 +14,13 @@ data class Game(
 
     val source: String = SOURCE_MANUAL
 ) {
+    // Jogos não Steam são privados: não devem aparecer em uma futura visualização pública.
+    val isPrivate: Boolean
+        get() = source == SOURCE_NON_STEAM
+
     companion object {
         const val SOURCE_MANUAL = "manual"
         const val SOURCE_STEAM = "steam"
+        const val SOURCE_NON_STEAM = "non_steam"
     }
 }

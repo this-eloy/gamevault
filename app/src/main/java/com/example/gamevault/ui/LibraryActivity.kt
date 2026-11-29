@@ -36,11 +36,11 @@ class LibraryActivity : AppCompatActivity() {
         binding = ActivityLibraryBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        adapter = GameAdapter(emptyList()) { game ->
+        adapter = GameAdapter(emptyList(), onItemClick = { game ->
             val intent = Intent(this, DetailActivity::class.java)
             intent.putExtra(DetailActivity.EXTRA_GAME_ID, game.id)
             startActivity(intent)
-        }
+        })
         binding.recyclerGames.layoutManager = GridLayoutManager(this, 3)
         binding.recyclerGames.adapter = adapter
 
@@ -85,6 +85,10 @@ class LibraryActivity : AppCompatActivity() {
         binding.bottomNavigation.setOnItemSelectedListener { item ->
             when (item.itemId) {
                 R.id.nav_biblioteca -> true
+                R.id.nav_buscar -> {
+                    startActivity(Intent(this, SearchActivity::class.java))
+                    false
+                }
                 R.id.nav_perfil -> {
                     startActivity(Intent(this, ProfileActivity::class.java))
                     false

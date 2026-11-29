@@ -37,6 +37,7 @@ class ProfileActivity : AppCompatActivity() {
     private var profile = Profile()
     private val catalogAdapter = ProfileGameAdapter { openDetail(it) }
     private val steamAdapter = ProfileGameAdapter { openDetail(it) }
+    private val naoSteamAdapter = ProfileGameAdapter { openDetail(it) }
 
     private val pickPhoto =
         registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
@@ -54,6 +55,9 @@ class ProfileActivity : AppCompatActivity() {
         binding.recyclerSteam.layoutManager =
             LinearLayoutManager(this, RecyclerView.HORIZONTAL, false)
         binding.recyclerSteam.adapter = steamAdapter
+        binding.recyclerNaoSteam.layoutManager =
+            LinearLayoutManager(this, RecyclerView.HORIZONTAL, false)
+        binding.recyclerNaoSteam.adapter = naoSteamAdapter
 
         val openPicker = {
             pickPhoto.launch(
@@ -73,6 +77,7 @@ class ProfileActivity : AppCompatActivity() {
         setEditMode(false)
         binding.headerCatalogados.setOnClickListener { openList(Game.SOURCE_MANUAL) }
         binding.headerSteam.setOnClickListener { openList(Game.SOURCE_STEAM) }
+        binding.headerNaoSteam.setOnClickListener { openList(Game.SOURCE_NON_STEAM) }
         setupBottomNav()
         loadProfile()
     }
@@ -102,6 +107,10 @@ class ProfileActivity : AppCompatActivity() {
                 R.id.nav_perfil -> true
                 R.id.nav_biblioteca -> {
                     finish()
+                    false
+                }
+                R.id.nav_buscar -> {
+                    startActivity(Intent(this, SearchActivity::class.java))
                     false
                 }
                 else -> false
@@ -183,21 +192,28 @@ class ProfileActivity : AppCompatActivity() {
             val dao = db.gameDao()
             val catalogCount = dao.countBySource(Game.SOURCE_MANUAL)
             val steamCount = dao.countBySource(Game.SOURCE_STEAM)
+            val naoSteamCount = dao.countBySource(Game.SOURCE_NON_STEAM)
 
-            binding.tvStatTotal.text = (catalogCount + steamCount).toString()
+            binding.tvStatTotal.text = (catalogCount + steamCount + naoSteamCount).toString()
             binding.tvStatCatalogados.text = catalogCount.toString()
             binding.tvStatSteam.text = steamCount.toString()
+            binding.tvStatNaoSteam.text = naoSteamCount.toString()
 
             binding.tvQtdCatalogados.text = catalogCount.toString()
             binding.tvQtdSteam.text = steamCount.toString()
+            binding.tvQtdNaoSteam.text = naoSteamCount.toString()
 
             catalogAdapter.submitList(dao.getTopBySource(Game.SOURCE_MANUAL, PREVIEW_LIMIT))
             steamAdapter.submitList(dao.getTopBySource(Game.SOURCE_STEAM, PREVIEW_LIMIT))
+            naoSteamAdapter.submitList(dao.getTopBySource(Game.SOURCE_NON_STEAM, PREVIEW_LIMIT))
 
             binding.tvVazioCatalogados.isVisible = catalogCount == 0
             binding.recyclerCatalogados.isVisible = catalogCount > 0
             binding.tvVazioSteam.isVisible = steamCount == 0
             binding.recyclerSteam.isVisible = steamCount > 0
+            binding.tvVazioNaoSteam.isVisible = naoSteamCount == 0
+            binding.recyclerNaoSteam.isVisible = naoSteamCount > 0
+            binding.tvPrivadoNaoSteam.isVisible = naoSteamCount > 0
         }
     }
     private fun openDetail(game: Game) {

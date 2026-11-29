@@ -50,24 +50,39 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@id/tvTituloBiblioteca" />
 
-    <EditText
-        android:id="@+id/etBuscar"
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/layoutBuscarBiblioteca"
+        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
         android:layout_width="0dp"
-        android:layout_height="48dp"
+        android:layout_height="wrap_content"
         android:layout_marginHorizontal="16dp"
-        android:layout_marginTop="16dp"
-        android:background="@drawable/bg_busca"
+        android:layout_marginTop="12dp"
         android:hint="@string/searchbar_placeholder"
-        android:imeOptions="actionSearch"
-        android:inputType="text"
-        android:maxLines="1"
-        android:paddingHorizontal="16dp"
-        android:textColor="@color/texto_primario"
-        android:textColorHint="@color/texto_secundario"
-        android:textSize="14sp"
+        app:boxCornerRadiusBottomEnd="12dp"
+        app:boxCornerRadiusBottomStart="12dp"
+        app:boxCornerRadiusTopEnd="12dp"
+        app:boxCornerRadiusTopStart="12dp"
+        app:boxStrokeColor="@color/cor_primaria"
+        app:endIconMode="clear_text"
+        app:endIconTint="@color/texto_secundario"
+        app:hintTextColor="@color/texto_secundario"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tvTituloBiblioteca" />
+        app:layout_constraintTop_toBottomOf="@id/tvTituloBiblioteca"
+        app:startIconDrawable="@drawable/ic_buscar"
+        app:startIconTint="@color/cor_primaria">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etBuscar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:imeOptions="actionSearch"
+            android:inputType="text"
+            android:maxLines="1"
+            android:textColor="@color/texto_primario"
+            android:textSize="14sp" />
+
+    </com.google.android.material.textfield.TextInputLayout>
 
     <com.google.android.material.chip.ChipGroup
         android:id="@+id/chipGroupFiltro"
@@ -78,7 +93,7 @@
         app:chipSpacingHorizontal="8dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/etBuscar"
+        app:layout_constraintTop_toBottomOf="@id/layoutBuscarBiblioteca"
         app:selectionRequired="true"
         app:singleSelection="true">
 

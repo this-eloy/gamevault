@@ -22,6 +22,17 @@
     <string name="catalogar_erro">Não foi possível buscar na Steam. Verifique sua conexão.</string>
     <string name="catalogar_adicionado">%1$s adicionado à biblioteca</string>
     <string name="catalogar_ja_existe">%1$s já está na biblioteca</string>
+    <string name="catalogar_manual">Adicionar manualmente</string>
+    <string name="catalogar_manual_titulo">Novo jogo</string>
+    <string name="catalogar_manual_subtitulo">Preencha os dados do jogo abaixo</string>
+    <string name="catalogar_manual_nome_hint">Nome do jogo</string>
+    <string name="catalogar_manual_tempo_hint">Tempo jogado em minutos (opcional)</string>
+    <string name="catalogar_manual_imagem">Escolher imagem</string>
+    <string name="catalogar_manual_imagem_obrigatoria">Escolha uma imagem de capa</string>
+    <string name="catalogar_manual_salvar">Salvar jogo</string>
+    <string name="catalogar_manual_nome_obrigatorio">Informe o nome do jogo</string>
+    <string name="catalogar_manual_imagem_erro">Não foi possível carregar a imagem escolhida</string>
+    <string name="catalogar_manual_erro">Não foi possível salvar o jogo</string>
 
     <string name="perfil_titulo">Perfil</string>
     <string name="perfil_alterar_foto">Alterar foto</string>
@@ -33,10 +44,14 @@
     <string name="perfil_stat_total">Jogos</string>
     <string name="perfil_stat_catalogados">Catalogados</string>
     <string name="perfil_stat_steam">Da Steam</string>
-    <string name="perfil_secao_catalogados">Catalogados por mim</string>
+    <string name="perfil_secao_catalogados">Catalogados da Steam</string>
     <string name="perfil_secao_steam">Sincronizados da Steam</string>
-    <string name="perfil_vazio_catalogados">Nenhum jogo catalogado ainda. Use Catalogar jogo na biblioteca.</string>
+    <string name="perfil_vazio_catalogados">Nenhum jogo catalogado da Steam ainda. Use Catalogar jogo e busque na Steam.</string>
     <string name="perfil_vazio_steam">Nenhum jogo da Steam ainda. Toque em Sincronizar com Steam na biblioteca.</string>
+    <string name="perfil_secao_nao_steam">Não Steam</string>
+    <string name="perfil_vazio_nao_steam">Nenhum jogo adicionado manualmente ainda. Use Catalogar jogo → Adicionar manualmente.</string>
+    <string name="perfil_nao_steam_privado">Só você vê estes jogos.</string>
+    <string name="perfil_stat_nao_steam">Não Steam</string>
     <string name="perfil_editar">Editar perfil</string>
     <string name="perfil_sem_nome">Jogador</string>
     <string name="perfil_sem_descricao">Nenhuma descrição adicionada.</string>
@@ -45,6 +60,7 @@
     <string name="detalhe_origem_label">Origem</string>
     <string name="detalhe_origem_steam">Steam</string>
     <string name="detalhe_origem_manual">Catalogado manualmente</string>
+    <string name="detalhe_privado">Jogo privado — só você vê</string>
     <string name="detalhe_tempo_label">Tempo jogado</string>
     <string name="detalhe_sem_tempo">Sem registro</string>
     <string name="detalhe_tempo_horas_min">%1$d h %2$d min</string>
@@ -55,10 +71,36 @@
     <string name="detalhe_compartilhar_texto">Confira %1$s no meu GameVault! Tempo jogado: %2$s</string>
     <string name="detalhe_voltar">Voltar</string>
     <string name="detalhe_erro_intent">Nenhum aplicativo disponível para esta ação</string>
+    <string name="detalhe_reviews_label">Avaliações na Steam</string>
+    <string name="detalhe_reviews_total">%1$s avaliações</string>
+    <string name="detalhe_ver_reviews_steam">Ver reviews na Steam</string>
     <string name="detalhe_nota_label">Sua nota</string>
     <string name="detalhe_sem_nota">Sem nota</string>
     <string name="detalhe_nota_valor">%1$.1f / 5</string>
     <string name="games_qtd_fmt">%d jogos</string>
     <string name="perfil_ver_todos">Ver todos</string>
     <string name="voltar">Voltar</string>
+
+    <string name="jogo_opcoes">Opções do jogo</string>
+    <string name="jogo_editar">Editar</string>
+    <string name="jogo_excluir">Excluir</string>
+    <string name="jogo_editar_titulo">Editar jogo</string>
+    <string name="jogo_salvar">Salvar</string>
+    <string name="jogo_salvo">Jogo atualizado</string>
+    <string name="jogo_editar_erro">Não foi possível atualizar o jogo</string>
+    <string name="jogo_excluir_titulo">Excluir jogo</string>
+    <string name="jogo_excluir_mensagem">Remover %1$s da sua biblioteca? Essa ação não pode ser desfeita.</string>
+    <string name="jogo_excluido">%1$s removido</string>
+
+    <string name="buscar_titulo">Buscar</string>
+    <string name="buscar_hint">Buscar jogos na Steam</string>
+    <string name="buscar_resultados">Resultados da busca</string>
+    <string name="buscar_mais_jogados">Mais jogados</string>
+    <string name="buscar_jogadores_fmt">Pico: %1$s jogadores</string>
+    <string name="buscar_mais_vendidos">Mais vendidos</string>
+    <string name="buscar_lancamentos">Lançamentos</string>
+    <string name="buscar_promocoes">Promoções</string>
+    <string name="buscar_erro">Não foi possível carregar os jogos. Verifique sua conexão.</string>
+    <string name="buscar_vazio">Nenhum jogo disponível no momento.</string>
+    <string name="buscar_tentar_novamente">Tentar novamente</string>
 </resources>

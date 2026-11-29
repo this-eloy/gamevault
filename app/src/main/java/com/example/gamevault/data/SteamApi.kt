@@ -19,6 +19,17 @@ data class SteamGame(
     val playtime_forever: Int?
 )
 
+// jogos mais jogados agora
+data class MostPlayedResponse(val response: MostPlayedBody)
+
+data class MostPlayedBody(val ranks: List<MostPlayedEntry>?)
+
+data class MostPlayedEntry(
+    val appid: Int,
+    val rank: Int?,
+    val peak_in_game: Int?
+)
+
 interface SteamApi {
     @GET("IPlayerService/GetOwnedGames/v1/")
     suspend fun getOwnedGames(
@@ -27,6 +38,9 @@ interface SteamApi {
         @Query("include_appinfo") includeAppInfo: Int = 1,
         @Query("format") format: String = "json"
     ): OwnedGamesResponse
+
+    @GET("ISteamChartsService/GetMostPlayedGames/v1/")
+    suspend fun mostPlayedGames(): MostPlayedResponse
 }
 
 object SteamClient {
@@ -65,6 +79,12 @@ interface SteamStoreApi {
         @Query("filters") filters: String = "basic"
     ): Map<String, AppDetailsEntry>
 
+    @GET("api/featuredcategories/")
+    suspend fun featuredCategories(
+        @Query("l") language: String = "portuguese",
+        @Query("cc") country: String = "BR"
+    ): FeaturedCategoriesResponse
+
 }
 
 object SteamStoreClient {
@@ -79,4 +99,34 @@ fun steamHeaderUrl(appId: Int) =
     "https://cdn.cloudflare.steamstatic.com/steam/apps/$appId/header.jpg"
 
 data class AppDetailsEntry(val success: Boolean?, val data: AppDetailsData?)
-data class AppDetailsData(val header_image: String?)
+
+data class AppDetailsData(
+    val name: String?,
+    val header_image: String?,
+    val short_description: String?,
+    val recommendations: AppRecommendations?
+)
+
+data class AppRecommendations(val total: Int?)
+
+// jogos em destaque na loja (aba Buscar)
+data class FeaturedCategoriesResponse(
+    val top_sellers: FeaturedCategory?,
+    val new_releases: FeaturedCategory?,
+    val specials: FeaturedCategory?
+)
+
+data class FeaturedCategory(val items: List<FeaturedGame>?)
+
+data class FeaturedGame(
+    val id: Int,
+    val name: String? = null,
+    val small_capsule_image: String? = null,
+    val large_capsule_image: String? = null,
+    val header_image: String? = null,
+    val final_price: Int? = null,
+    val original_price: Int? = null,
+    val discount_percent: Int? = null,
+    val currency: String? = null,
+    val subtitle: String? = null
+)

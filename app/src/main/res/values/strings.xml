@@ -22,6 +22,17 @@
     <string name="catalogar_erro">Could not search Steam. Check your connection.</string>
     <string name="catalogar_adicionado">%1$s added to your library</string>
     <string name="catalogar_ja_existe">%1$s is already in your library</string>
+    <string name="catalogar_manual">Add manually</string>
+    <string name="catalogar_manual_titulo">New game</string>
+    <string name="catalogar_manual_subtitulo">Fill in the game data below</string>
+    <string name="catalogar_manual_nome_hint">Game name</string>
+    <string name="catalogar_manual_tempo_hint">Playtime in minutes (optional)</string>
+    <string name="catalogar_manual_imagem">Choose image</string>
+    <string name="catalogar_manual_imagem_obrigatoria">Choose a cover image</string>
+    <string name="catalogar_manual_salvar">Save game</string>
+    <string name="catalogar_manual_nome_obrigatorio">Enter the game name</string>
+    <string name="catalogar_manual_imagem_erro">Could not load the selected image</string>
+    <string name="catalogar_manual_erro">Could not save the game</string>
 
     <string name="perfil_titulo">Profile</string>
     <string name="perfil_alterar_foto">Change photo</string>
@@ -33,10 +44,14 @@
     <string name="perfil_stat_total">Games</string>
     <string name="perfil_stat_catalogados">Cataloged</string>
     <string name="perfil_stat_steam">From Steam</string>
-    <string name="perfil_secao_catalogados">Cataloged by me</string>
+    <string name="perfil_secao_catalogados">Cataloged from Steam</string>
     <string name="perfil_secao_steam">Synced from Steam</string>
-    <string name="perfil_vazio_catalogados">Nothing cataloged yet. Use Catalog game in the library.</string>
+    <string name="perfil_vazio_catalogados">Nothing cataloged from Steam yet. Use Catalog game and search on Steam.</string>
     <string name="perfil_vazio_steam">No Steam games yet. Tap Sync with Steam in the library.</string>
+    <string name="perfil_secao_nao_steam">Non-Steam</string>
+    <string name="perfil_vazio_nao_steam">No manually added games yet. Use Catalog game → Add manually.</string>
+    <string name="perfil_nao_steam_privado">Only you can see these games.</string>
+    <string name="perfil_stat_nao_steam">Non-Steam</string>
     <string name="perfil_editar">Edit profile</string>
     <string name="perfil_sem_nome">Player</string>
     <string name="perfil_sem_descricao">No description added.</string>
@@ -45,6 +60,7 @@
     <string name="detalhe_origem_label">Source</string>
     <string name="detalhe_origem_steam">Steam</string>
     <string name="detalhe_origem_manual">Cataloged manually</string>
+    <string name="detalhe_privado">Private game — only you can see it</string>
     <string name="detalhe_tempo_label">Playtime</string>
     <string name="detalhe_sem_tempo">Not recorded</string>
     <string name="detalhe_tempo_horas_min">%1$d h %2$d min</string>
@@ -55,10 +71,36 @@
     <string name="detalhe_compartilhar_texto">Check out %1$s in my GameVault! Playtime: %2$s</string>
     <string name="detalhe_voltar">Back</string>
     <string name="detalhe_erro_intent">No app available for this action</string>
+    <string name="detalhe_reviews_label">Steam reviews</string>
+    <string name="detalhe_reviews_total">%1$s reviews</string>
+    <string name="detalhe_ver_reviews_steam">View reviews on Steam</string>
     <string name="detalhe_nota_label">Your rating</string>
     <string name="detalhe_sem_nota">Not rated</string>
     <string name="detalhe_nota_valor">%1$.1f / 5</string>
     <string name="games_qtd_fmt">%d games</string>
     <string name="perfil_ver_todos">See all</string>
     <string name="voltar">Back</string>
+
+    <string name="jogo_opcoes">Game options</string>
+    <string name="jogo_editar">Edit</string>
+    <string name="jogo_excluir">Delete</string>
+    <string name="jogo_editar_titulo">Edit game</string>
+    <string name="jogo_salvar">Save</string>
+    <string name="jogo_salvo">Game updated</string>
+    <string name="jogo_editar_erro">Could not update the game</string>
+    <string name="jogo_excluir_titulo">Delete game</string>
+    <string name="jogo_excluir_mensagem">Remove %1$s from your library? This cannot be undone.</string>
+    <string name="jogo_excluido">%1$s removed</string>
+
+    <string name="buscar_titulo">Search</string>
+    <string name="buscar_hint">Search games on Steam</string>
+    <string name="buscar_resultados">Search results</string>
+    <string name="buscar_mais_jogados">Most played</string>
+    <string name="buscar_jogadores_fmt">Peak: %1$s players</string>
+    <string name="buscar_mais_vendidos">Top sellers</string>
+    <string name="buscar_lancamentos">New releases</string>
+    <string name="buscar_promocoes">Specials</string>
+    <string name="buscar_erro">Could not load games. Check your connection.</string>
+    <string name="buscar_vazio">No games available right now.</string>
+    <string name="buscar_tentar_novamente">Try again</string>
 </resources>

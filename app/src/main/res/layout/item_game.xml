@@ -71,6 +71,20 @@
             app:layout_constraintEnd_toEndOf="@id/imgGame"
             app:layout_constraintStart_toStartOf="@id/imgGame" />
 
+        <ImageButton
+            android:id="@+id/btnOpcoes"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_margin="4dp"
+            android:background="@drawable/bg_botao_capa"
+            android:contentDescription="@string/jogo_opcoes"
+            android:padding="6dp"
+            android:src="@drawable/ic_mais_opcoes"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="@id/imgGame"
+            app:layout_constraintEnd_toEndOf="@id/imgGame"
+            app:tint="#FFFFFF" />
+
     </androidx.constraintlayout.widget.ConstraintLayout>
 
 </com.google.android.material.card.MaterialCardView>
