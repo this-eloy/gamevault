@@ -52,11 +52,19 @@ data class StoreSearchItem(
 
 interface SteamStoreApi {
     @GET("api/storesearch/")
+
     suspend fun search(
         @Query("term") term: String,
         @Query("l") language: String = "portuguese",
         @Query("cc") country: String = "BR"
     ): StoreSearchResponse
+
+    @GET("api/appdetails")
+    suspend fun appDetails(
+        @Query("appids") appId: Int,
+        @Query("filters") filters: String = "basic"
+    ): Map<String, AppDetailsEntry>
+
 }
 
 object SteamStoreClient {
@@ -69,3 +77,6 @@ object SteamStoreClient {
 
 fun steamHeaderUrl(appId: Int) =
     "https://cdn.cloudflare.steamstatic.com/steam/apps/$appId/header.jpg"
+
+data class AppDetailsEntry(val success: Boolean?, val data: AppDetailsData?)
+data class AppDetailsData(val header_image: String?)

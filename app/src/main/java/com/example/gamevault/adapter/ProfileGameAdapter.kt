@@ -9,9 +9,8 @@ import com.example.gamevault.model.Game
 
 // card compacto para as listas horizontais do perfil
 class ProfileGameAdapter(
-    private val onItemClick: (Game) -> Unit
+    private val onClick: (Game) -> Unit
 ) : RecyclerView.Adapter<ProfileGameAdapter.VH>() {
-
     private var games: List<Game> = emptyList()
 
     inner class VH(val binding: ItemGameMiniBinding) : RecyclerView.ViewHolder(binding.root)
@@ -23,8 +22,8 @@ class ProfileGameAdapter(
     override fun onBindViewHolder(holder: VH, position: Int) {
         val game = games[position]
         holder.binding.txtGameName.text = game.name
-        holder.binding.imgGame.load(game.imageUri)
-        holder.itemView.setOnClickListener { onItemClick(game) }
+        holder.binding.imgGame.loadCover(game)
+        holder.itemView.setOnClickListener { onClick(game) }
     }
 
     override fun getItemCount() = games.size

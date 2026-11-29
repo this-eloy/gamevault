@@ -25,7 +25,7 @@ class GameAdapter(
     override fun onBindViewHolder(holder: GameViewHolder, position: Int) {
         val game = games[position]
         holder.binding.txtGameName.text = game.name
-        holder.binding.imgGame.load(game.imageUri)
+        holder.binding.imgGame.loadCover(game)
         holder.binding.ratingJogo.rating = game.rating
         holder.itemView.setOnClickListener { onItemClick(game) }
     }

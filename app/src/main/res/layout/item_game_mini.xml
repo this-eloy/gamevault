@@ -1,37 +1,63 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="120dp"
     android:layout_height="wrap_content"
     android:layout_marginEnd="10dp"
-    android:orientation="vertical">
+    app:cardBackgroundColor="@color/fundo"
+    app:cardCornerRadius="4dp"
+    app:cardElevation="0dp"
+    app:strokeColor="@color/borda"
+    app:strokeWidth="1dp">
 
-    <com.google.android.material.card.MaterialCardView
-        android:layout_width="120dp"
-        android:layout_height="120dp"
-        app:cardBackgroundColor="@color/superficie"
-        app:cardCornerRadius="12dp"
-        app:cardElevation="0dp"
-        app:strokeColor="@color/borda"
-        app:strokeWidth="1dp">
-
-        <ImageView
-            android:id="@+id/imgGame"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:contentDescription="@string/game_image_desc"
-            android:scaleType="centerCrop" />
-    </com.google.android.material.card.MaterialCardView>
-
-    <TextView
-        android:id="@+id/txtGameName"
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
-        android:ellipsize="end"
-        android:maxLines="1"
-        android:textColor="@color/texto_primario"
-        android:textSize="13sp"
-        android:textStyle="bold" />
+        android:padding="2dp">
 
-</LinearLayout>
+        <!-- capa vertical -->
+        <ImageView
+            android:id="@+id/imgGame"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:background="@color/superficie"
+            android:contentDescription="@string/game_image_desc"
+            android:scaleType="centerCrop"
+            app:layout_constraintDimensionRatio="H,2:3"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- degradê escuro no topo para o nome ficar legível -->
+        <View
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:background="@drawable/bg_gradiente_nome"
+            app:layout_constraintEnd_toEndOf="@id/imgGame"
+            app:layout_constraintStart_toStartOf="@id/imgGame"
+            app:layout_constraintTop_toTopOf="@id/imgGame" />
+
+        <!-- nome do jogo em cima da capa -->
+        <TextView
+            android:id="@+id/txtGameName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="6dp"
+            android:layout_marginTop="6dp"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:shadowColor="#000000"
+            android:shadowDx="0"
+            android:shadowDy="1"
+            android:shadowRadius="4"
+            android:textColor="#FFFFFF"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="@id/imgGame"
+            app:layout_constraintStart_toStartOf="@id/imgGame"
+            app:layout_constraintTop_toTopOf="@id/imgGame" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</com.google.android.material.card.MaterialCardView>

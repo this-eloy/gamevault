@@ -35,8 +35,8 @@ class ProfileActivity : AppCompatActivity() {
     private val db by lazy { AppDatabase.get(this) }
 
     private var profile = Profile()
-    private val catalogAdapter = ProfileGameAdapter { openGameDetail(it) }
-    private val steamAdapter = ProfileGameAdapter { openGameDetail(it) }
+    private val catalogAdapter = ProfileGameAdapter { openDetail(it) }
+    private val steamAdapter = ProfileGameAdapter { openDetail(it) }
 
     private val pickPhoto =
         registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
@@ -71,6 +71,8 @@ class ProfileActivity : AppCompatActivity() {
         binding.btnSalvarPerfil.setOnClickListener { saveProfile() }
 
         setEditMode(false)
+        binding.headerCatalogados.setOnClickListener { openList(Game.SOURCE_MANUAL) }
+        binding.headerSteam.setOnClickListener { openList(Game.SOURCE_STEAM) }
         setupBottomNav()
         loadProfile()
     }
@@ -197,5 +199,18 @@ class ProfileActivity : AppCompatActivity() {
             binding.tvVazioSteam.isVisible = steamCount == 0
             binding.recyclerSteam.isVisible = steamCount > 0
         }
+    }
+    private fun openDetail(game: Game) {
+        startActivity(
+            Intent(this, DetailActivity::class.java)
+                .putExtra(DetailActivity.EXTRA_GAME_ID, game.id)
+        )
+    }
+
+    private fun openList(source: String) {
+        startActivity(
+            Intent(this, GameListActivity::class.java)
+                .putExtra(GameListActivity.EXTRA_SOURCE, source)
+        )
     }
 }

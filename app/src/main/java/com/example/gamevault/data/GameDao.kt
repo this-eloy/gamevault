@@ -24,11 +24,17 @@ interface GameDao {
     @Query("SELECT COUNT(*) FROM games WHERE source = :source")
     suspend fun countBySource(source: String): Int
 
+    @Query("SELECT * FROM games WHERE source = :source ORDER BY name")
+    suspend fun getAllBySource(source: String): List<Game>
+
     @Insert
     suspend fun insert(game: Game): Long
 
     @Update
     suspend fun update(game: Game)
+
+    @Query("UPDATE games SET imageUri = :url WHERE id = :id")
+    suspend fun updateImage(id: Int, url: String)
 
     @Delete
     suspend fun delete(game: Game)
