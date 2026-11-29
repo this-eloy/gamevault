@@ -17,9 +17,7 @@ import com.example.gamevault.data.SteamStoreClient
 import com.example.gamevault.data.steamHeaderUrl
 import com.example.gamevault.databinding.ActivityDetailBinding
 import com.example.gamevault.model.Game
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import java.text.NumberFormat
 import java.util.Locale
 
@@ -60,15 +58,13 @@ class DetailActivity : AppCompatActivity() {
             return
         }
 
-        lifecycleScope.launch(Dispatchers.IO) {
+        lifecycleScope.launch {
             val loadedGame = db.gameDao().getById(gameId)
-            withContext(Dispatchers.Main) {
-                if (loadedGame == null) {
-                    finish()
-                } else {
-                    game = loadedGame
-                    setupViews(loadedGame)
-                }
+            if (loadedGame == null) {
+                finish()
+            } else {
+                game = loadedGame
+                setupViews(loadedGame)
             }
         }
     }
@@ -82,13 +78,11 @@ class DetailActivity : AppCompatActivity() {
                     finish()
                     return@launch
                 }
-                withContext(Dispatchers.Main) { setupSteamViews(appId, data) }
+                setupSteamViews(appId, data)
             } catch (_: Exception) {
-                withContext(Dispatchers.Main) {
-                    Toast.makeText(this@DetailActivity, R.string.buscar_erro, Toast.LENGTH_SHORT)
-                        .show()
-                    finish()
-                }
+                Toast.makeText(this@DetailActivity, R.string.buscar_erro, Toast.LENGTH_SHORT)
+                    .show()
+                finish()
             }
         }
     }
@@ -179,7 +173,7 @@ class DetailActivity : AppCompatActivity() {
         val updatedGame = currentGame.copy(rating = rating)
         game = updatedGame
 
-        lifecycleScope.launch(Dispatchers.IO) {
+        lifecycleScope.launch {
             db.gameDao().update(updatedGame)
         }
     }

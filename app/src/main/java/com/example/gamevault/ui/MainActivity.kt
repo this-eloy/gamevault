@@ -11,9 +11,7 @@ import com.example.gamevault.data.AppDatabase
 import com.example.gamevault.data.UserSettings
 import com.example.gamevault.databinding.ActivityMainBinding
 import com.example.gamevault.model.Profile
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
 class MainActivity : AppCompatActivity() {
 
@@ -42,7 +40,7 @@ class MainActivity : AppCompatActivity() {
         binding.etSteamId.doAfterTextChanged { binding.layoutSteamId.error = null }
 
         lifecycleScope.launch {
-            val profile = withContext(Dispatchers.IO) { db.profileDao().get() }
+            val profile = db.profileDao().get()
             if (binding.etNome.text.isNullOrBlank()) {
                 binding.etNome.setText(profile?.name.orEmpty())
             }
@@ -68,10 +66,8 @@ class MainActivity : AppCompatActivity() {
         binding.btnComecar.isEnabled = false
         lifecycleScope.launch {
             try {
-                withContext(Dispatchers.IO) {
-                    val profile = db.profileDao().get() ?: Profile()
-                    db.profileDao().save(profile.copy(name = name))
-                }
+                val profile = db.profileDao().get() ?: Profile()
+                db.profileDao().save(profile.copy(name = name))
                 settings.steamId = steamId
                 settings.onboardingDone = true
                 openLibrary()

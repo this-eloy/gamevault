@@ -12,7 +12,10 @@ val localProps = Properties().apply {
     }
 }
 
-val requiredKeys = listOf("STEAM_API_KEY", "STEAM_ID")
+// Chave usada no APK de demonstração. Pode ser sobrescrita por local.properties.
+val defaultSteamApiKey = "E2D291DF3F5F45F5F67BDC87F433975F"
+
+val requiredKeys = listOf("STEAM_API_KEY")
 val missingKeys = requiredKeys.filter { !localProps.containsKey(it) }
 if (missingKeys.isNotEmpty() && localPropsFile.exists()) {
     val current = localPropsFile.readText()
@@ -33,7 +36,11 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
-        buildConfigField("String", "STEAM_API_KEY", "\"${localProps.getProperty("STEAM_API_KEY", "").trim()}\"")
+        buildConfigField(
+            "String",
+            "STEAM_API_KEY",
+            "\"${localProps.getProperty("STEAM_API_KEY", "").trim().ifBlank { defaultSteamApiKey }}\""
+        )
         buildConfigField("String", "STEAM_ID", "\"${localProps.getProperty("STEAM_ID", "").trim()}\"")
     }
 

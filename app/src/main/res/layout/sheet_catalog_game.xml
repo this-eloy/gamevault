@@ -5,63 +5,46 @@
     android:layout_height="wrap_content"
     android:minHeight="480dp"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:padding="20dp">
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/catalogar_jogo"
-        android:textColor="@color/texto_primario"
-        android:textSize="20sp"
-        android:textStyle="bold" />
+        android:textAppearance="?android:attr/textAppearanceLarge" />
 
     <TextView
         android:id="@+id/tvSubtituloCatalogo"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
+        android:layout_marginTop="8dp"
         android:text="@string/catalogar_subtitulo"
-        android:textColor="@color/texto_secundario"
-        android:textSize="14sp" />
+        android:textAppearance="?android:attr/textAppearanceSmall" />
 
     <EditText
         android:id="@+id/etBuscaJogo"
         android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:layout_marginTop="16dp"
-        android:background="@drawable/bg_busca"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
         android:hint="@string/catalogar_hint"
         android:imeOptions="actionSearch"
         android:inputType="text"
-        android:maxLines="1"
-        android:paddingHorizontal="16dp"
-        android:textColor="@color/texto_primario"
-        android:textColorHint="@color/texto_secundario"
-        android:textSize="14sp" />
+        android:maxLines="1" />
 
-    <com.google.android.material.button.MaterialButton
+    <Button
         android:id="@+id/btnAdicionarManual"
-        style="@style/Widget.Material3.Button.OutlinedButton"
         android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:layout_marginTop="8dp"
-        android:text="@string/catalogar_manual"
-        android:textAllCaps="false"
-        android:textColor="@color/texto_primario"
-        app:cornerRadius="12dp"
-        app:icon="@drawable/ic_add"
-        app:iconTint="@color/cor_primaria"
-        app:strokeColor="@color/borda" />
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="@string/catalogar_manual" />
 
     <com.google.android.material.progressindicator.LinearProgressIndicator
         android:id="@+id/progress"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="12dp"
         android:indeterminate="true"
-        android:visibility="invisible"
-        app:indicatorColor="@color/cor_primaria"
-        app:trackColor="@color/borda" />
+        android:visibility="invisible" />
 
     <TextView
         android:id="@+id/tvEstado"
@@ -69,18 +52,17 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="24dp"
         android:gravity="center"
-        android:textColor="@color/texto_secundario"
-        android:textSize="14sp"
+        android:textAppearance="?android:attr/textAppearanceSmall"
         android:visibility="gone" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerSugestoes"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="12dp"
         android:layout_weight="1"
         android:clipToPadding="false"
-        android:paddingBottom="8dp" />
+        android:paddingBottom="12dp" />
 
     <ScrollView
         android:id="@+id/scrollManual"
@@ -94,30 +76,20 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingTop="8dp">
+            android:paddingTop="12dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/catalogar_manual_titulo"
-                android:textColor="@color/texto_primario"
-                android:textSize="18sp"
-                android:textStyle="bold" />
+                android:textAppearance="?android:attr/textAppearanceMedium" />
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/layoutNomeManual"
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:hint="@string/catalogar_manual_nome_hint"
-                android:textColorHint="@color/texto_secundario"
-                app:boxCornerRadiusBottomEnd="12dp"
-                app:boxCornerRadiusBottomStart="12dp"
-                app:boxCornerRadiusTopEnd="12dp"
-                app:boxCornerRadiusTopStart="12dp"
-                app:boxStrokeColor="@color/cor_primaria"
-                app:hintTextColor="@color/texto_secundario">
+                android:layout_marginTop="16dp"
+                android:hint="@string/catalogar_manual_nome_hint">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etNomeManual"
@@ -126,24 +98,14 @@
                     android:imeOptions="actionNext"
                     android:inputType="textPersonName|textCapWords"
                     android:maxLength="120"
-                    android:maxLines="1"
-                    android:textColor="@color/texto_primario"
-                    android:textSize="15sp" />
+                    android:maxLines="1" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:hint="@string/catalogar_manual_tempo_hint"
-                android:textColorHint="@color/texto_secundario"
-                app:boxCornerRadiusBottomEnd="12dp"
-                app:boxCornerRadiusBottomStart="12dp"
-                app:boxCornerRadiusTopEnd="12dp"
-                app:boxCornerRadiusTopStart="12dp"
-                app:boxStrokeColor="@color/cor_primaria"
-                app:hintTextColor="@color/texto_secundario">
+                android:layout_marginTop="16dp"
+                android:hint="@string/catalogar_manual_tempo_hint">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etTempoManual"
@@ -152,64 +114,44 @@
                     android:imeOptions="actionDone"
                     android:inputType="number"
                     android:maxLength="6"
-                    android:maxLines="1"
-                    android:textColor="@color/texto_primario"
-                    android:textSize="15sp" />
+                    android:maxLines="1" />
             </com.google.android.material.textfield.TextInputLayout>
 
-            <com.google.android.material.button.MaterialButton
+            <Button
                 android:id="@+id/btnEscolherImagem"
-                style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:layout_marginTop="12dp"
-                android:text="@string/catalogar_manual_imagem"
-                android:textAllCaps="false"
-                android:textColor="@color/texto_primario"
-                app:cornerRadius="12dp"
-                app:icon="@drawable/ic_add"
-                app:iconTint="@color/cor_primaria"
-                app:strokeColor="@color/borda" />
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/catalogar_manual_imagem" />
 
             <ImageView
                 android:id="@+id/imgManual"
                 android:layout_width="match_parent"
                 android:layout_height="140dp"
-                android:layout_marginTop="8dp"
-                android:background="@color/superficie"
+                android:layout_marginTop="12dp"
                 android:contentDescription="@string/game_image_desc"
                 android:scaleType="centerCrop" />
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="20dp"
                 android:orientation="horizontal">
 
-                <com.google.android.material.button.MaterialButton
+                <Button
                     android:id="@+id/btnCancelarManual"
-                    style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="0dp"
-                    android:layout_height="48dp"
-                    android:layout_marginEnd="8dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="12dp"
                     android:layout_weight="1"
-                    android:text="@string/cancelar"
-                    android:textAllCaps="false"
-                    android:textColor="@color/texto_primario"
-                    app:cornerRadius="12dp"
-                    app:strokeColor="@color/borda" />
+                    android:text="@string/cancelar" />
 
-                <com.google.android.material.button.MaterialButton
+                <Button
                     android:id="@+id/btnSalvarManual"
                     android:layout_width="0dp"
-                    android:layout_height="48dp"
+                    android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="@string/catalogar_manual_salvar"
-                    android:textAllCaps="false"
-                    android:textColor="@color/cor_sobre_primaria"
-                    android:textStyle="bold"
-                    app:backgroundTint="@color/cor_primaria"
-                    app:cornerRadius="12dp" />
+                    android:text="@string/catalogar_manual_salvar" />
             </LinearLayout>
         </LinearLayout>
     </ScrollView>

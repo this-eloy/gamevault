@@ -3,7 +3,6 @@ package com.example.gamevault.adapter
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
-import coil.load
 import com.example.gamevault.databinding.ItemGameMiniBinding
 import com.example.gamevault.model.Game
 

@@ -12,13 +12,11 @@ import com.example.gamevault.adapter.GameAdapter
 import com.example.gamevault.data.AppDatabase
 import com.example.gamevault.data.SteamClient
 import com.example.gamevault.data.UserSettings
+import com.example.gamevault.data.steamHeaderUrl
 import com.example.gamevault.databinding.ActivityLibraryBinding
 import com.example.gamevault.model.Game
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import androidx.core.widget.doAfterTextChanged
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 private enum class RatingFilter { ALL, RATED, UNRATED }
 class LibraryActivity : AppCompatActivity() {
@@ -31,8 +29,8 @@ class LibraryActivity : AppCompatActivity() {
     private var allGames: List<Game> = emptyList()
     private var filter = RatingFilter.ALL
     private var query = ""
-
-    private fun Game.hasRating() = (rating ?: 0f) > 0f
+    private var lastSyncedSteamId: String? = null
+    private var syncing = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -47,15 +45,9 @@ class LibraryActivity : AppCompatActivity() {
         binding.recyclerGames.layoutManager = GridLayoutManager(this, 3)
         binding.recyclerGames.adapter = adapter
 
-        binding.btnSync.setOnClickListener { syncFromSteam() }
-
-        binding.btnSync.setOnClickListener { syncFromSteam() }
-
-        // botao catalogar um jogo
         binding.fabCatalogar.setOnClickListener {
             CatalogGameBottomSheet().show(supportFragmentManager, "catalogar")
         }
-        // quando adiciona um jogo, recarrega a lista
         supportFragmentManager.setFragmentResultListener(
             CatalogGameBottomSheet.RESULT_KEY, this
         ) { _, _ -> loadGames() }
@@ -80,8 +72,8 @@ class LibraryActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         loadGames()
+        syncFromSteamIfNeeded()
     }
-
 
     private fun setupBottomNav() {
         binding.bottomNavigation.selectedItemId = R.id.nav_biblioteca
@@ -112,8 +104,8 @@ class LibraryActivity : AppCompatActivity() {
         val filtered = allGames.filter { game ->
             val passesFilter = when (filter) {
                 RatingFilter.ALL -> true
-                RatingFilter.RATED -> game.hasRating()
-                RatingFilter.UNRATED -> !game.hasRating()
+                RatingFilter.RATED -> game.rating > 0f
+                RatingFilter.UNRATED -> game.rating == 0f
             }
             val passesQuery = query.isEmpty() || game.name.contains(query, ignoreCase = true)
             passesFilter && passesQuery
@@ -122,49 +114,38 @@ class LibraryActivity : AppCompatActivity() {
         binding.tvContagemJogos.text = getString(R.string.games_qtd_fmt, filtered.size)
     }
 
-    private fun syncFromSteam() {
+    private fun syncFromSteamIfNeeded() {
         val steamId = settings.steamId.ifBlank { BuildConfig.STEAM_ID }
-        if (!UserSettings.isValidSteamId(steamId)) {
-            MaterialAlertDialogBuilder(this)
-                .setTitle(R.string.sync_sem_steam_id_titulo)
-                .setMessage(R.string.sync_sem_steam_id_mensagem)
-                .setPositiveButton(R.string.sync_configurar) { _, _ ->
-                    startActivity(
-                        Intent(this, ProfileActivity::class.java).putExtra(
-                            ProfileActivity.EXTRA_OPEN_STEAM_ID_EDIT,
-                            true
-                        )
-                    )
-                }
-                .setNegativeButton(R.string.cancelar, null)
-                .show()
+        if (syncing || !UserSettings.isValidSteamId(steamId) || steamId == lastSyncedSteamId) {
             return
         }
 
+        syncing = true
         lifecycleScope.launch {
             try {
-                withContext(Dispatchers.IO) {
-                    val result = SteamClient.api.getOwnedGames(
-                        BuildConfig.STEAM_API_KEY,
-                        steamId
-                    )
-                    result.response.games.orEmpty().forEach { steamGame ->
-                        if (dao.getByAppId(steamGame.appid) == null) {
-                            dao.insert(
-                                Game(
-                                    appId = steamGame.appid,
-                                    name = steamGame.name ?: "?",
-                                    imageUri = "https://cdn.cloudflare.steamstatic.com/steam/apps/${steamGame.appid}/header.jpg",
-                                    playtimeMinutes = steamGame.playtime_forever ?: 0,
-                                    source = Game.SOURCE_STEAM
-                                )
+                val result = SteamClient.api.getOwnedGames(
+                    BuildConfig.STEAM_API_KEY,
+                    steamId
+                )
+                result.response.games.orEmpty().forEach { steamGame ->
+                    if (dao.getByAppId(steamGame.appid) == null) {
+                        dao.insert(
+                            Game(
+                                appId = steamGame.appid,
+                                name = steamGame.name ?: "?",
+                                imageUri = steamHeaderUrl(steamGame.appid),
+                                playtimeMinutes = steamGame.playtime_forever ?: 0,
+                                source = Game.SOURCE_STEAM
                             )
-                        }
+                        )
                     }
                 }
+                lastSyncedSteamId = steamId
                 loadGames()
-            } catch (e: Exception) {
+            } catch (_: Exception) {
                 Toast.makeText(this@LibraryActivity, R.string.sync_error, Toast.LENGTH_LONG).show()
+            } finally {
+                syncing = false
             }
         }
     }

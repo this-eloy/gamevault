@@ -4,7 +4,6 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/fundo"
     android:fillViewport="true">
 
     <LinearLayout
@@ -13,7 +12,7 @@
         android:gravity="center_horizontal"
         android:orientation="vertical"
         android:paddingHorizontal="24dp"
-        android:paddingVertical="32dp">
+        android:paddingVertical="40dp">
 
         <ImageView
             android:layout_width="72dp"
@@ -24,39 +23,26 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="24dp"
             android:gravity="center"
             android:text="@string/onboarding_titulo"
-            android:textColor="@color/texto_primario"
-            android:textSize="24sp"
-            android:textStyle="bold" />
+            android:textAppearance="?android:attr/textAppearanceLarge" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="12dp"
             android:gravity="center"
             android:text="@string/onboarding_subtitulo"
-            android:textColor="@color/texto_secundario"
-            android:textSize="14sp" />
+            android:textAppearance="?android:attr/textAppearanceSmall" />
 
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/layoutNome"
-            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="28dp"
+            android:layout_marginTop="32dp"
             android:hint="@string/onboarding_nome_hint"
-            app:boxCornerRadiusBottomEnd="12dp"
-            app:boxCornerRadiusBottomStart="12dp"
-            app:boxCornerRadiusTopEnd="12dp"
-            app:boxCornerRadiusTopStart="12dp"
-            app:boxStrokeColor="@color/cor_primaria"
-            app:endIconMode="clear_text"
-            app:endIconTint="@color/texto_secundario"
-            app:hintTextColor="@color/texto_secundario"
-            app:startIconDrawable="@drawable/ic_perfil"
-            app:startIconTint="@color/cor_primaria">
+            app:endIconMode="clear_text">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etNome"
@@ -65,29 +51,18 @@
                 android:imeOptions="actionNext"
                 android:inputType="textPersonName|textCapWords"
                 android:maxLength="30"
-                android:maxLines="1"
-                android:textColor="@color/texto_primario"
-                android:textSize="15sp" />
+                android:maxLines="1" />
 
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/layoutSteamId"
-            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="16dp"
             android:hint="@string/onboarding_steam_id_hint"
-            app:boxCornerRadiusBottomEnd="12dp"
-            app:boxCornerRadiusBottomStart="12dp"
-            app:boxCornerRadiusTopEnd="12dp"
-            app:boxCornerRadiusTopStart="12dp"
-            app:boxStrokeColor="@color/cor_primaria"
             app:endIconMode="clear_text"
-            app:endIconTint="@color/texto_secundario"
-            app:helperText="@string/onboarding_steam_id_helper"
-            app:helperTextTextColor="@color/texto_secundario"
-            app:hintTextColor="@color/texto_secundario">
+            app:helperText="@string/onboarding_steam_id_helper">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etSteamId"
@@ -96,33 +71,23 @@
                 android:imeOptions="actionDone"
                 android:inputType="number"
                 android:maxLength="17"
-                android:maxLines="1"
-                android:textColor="@color/texto_primario"
-                android:textSize="15sp" />
+                android:maxLines="1" />
 
         </com.google.android.material.textfield.TextInputLayout>
 
-        <com.google.android.material.button.MaterialButton
+        <Button
             android:id="@+id/btnComecar"
             android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:layout_marginTop="24dp"
-            android:text="@string/onboarding_comecar"
-            android:textAllCaps="false"
-            android:textColor="@color/cor_sobre_primaria"
-            android:textStyle="bold"
-            app:backgroundTint="@color/cor_primaria"
-            app:cornerRadius="12dp" />
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:text="@string/onboarding_comecar" />
 
-        <com.google.android.material.button.MaterialButton
+        <Button
             android:id="@+id/btnAgoraNao"
-            style="@style/Widget.Material3.Button.TextButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:text="@string/onboarding_agora_nao"
-            android:textAllCaps="false"
-            android:textColor="@color/texto_secundario" />
+            android:layout_marginTop="12dp"
+            android:text="@string/onboarding_agora_nao" />
 
     </LinearLayout>
 

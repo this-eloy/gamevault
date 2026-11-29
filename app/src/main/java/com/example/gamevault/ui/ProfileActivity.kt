@@ -31,7 +31,6 @@ class ProfileActivity : AppCompatActivity() {
 
     companion object {
         private const val PREVIEW_LIMIT = 20
-        const val EXTRA_OPEN_STEAM_ID_EDIT = "open_steam_id_edit"
     }
 
     private lateinit var binding: ActivityProfileBinding
@@ -130,13 +129,6 @@ class ProfileActivity : AppCompatActivity() {
             steamId = settings.steamId
             bindProfileViews()
             showPhoto()
-
-            if (intent.getBooleanExtra(EXTRA_OPEN_STEAM_ID_EDIT, false)) {
-                intent.removeExtra(EXTRA_OPEN_STEAM_ID_EDIT)
-                setEditMode(true)
-                binding.etSteamId.requestFocus()
-                binding.etSteamId.setSelection(binding.etSteamId.text?.length ?: 0)
-            }
         }
     }
 
@@ -207,12 +199,6 @@ class ProfileActivity : AppCompatActivity() {
         } else {
             binding.imgAvatar.setImageDrawable(null)
         }
-    }
-
-    private fun openGameDetail(game: Game) {
-        val intent = Intent(this, DetailActivity::class.java)
-        intent.putExtra(DetailActivity.EXTRA_GAME_ID, game.id)
-        startActivity(intent)
     }
 
     private fun loadGames() {
