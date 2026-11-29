@@ -40,6 +40,9 @@
             android:name=".ui.ProfileActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.CategoryListActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

@@ -44,6 +44,10 @@ class SearchActivity : AppCompatActivity() {
 
         setupLists()
         setupSearch()
+        binding.headerMaisJogados.setOnClickListener { openCategory(CategoryListActivity.MOST_PLAYED) }
+        binding.headerTopSellers.setOnClickListener { openCategory(CategoryListActivity.TOP_SELLERS) }
+        binding.headerNewReleases.setOnClickListener { openCategory(CategoryListActivity.NEW_RELEASES) }
+        binding.headerSpecials.setOnClickListener { openCategory(CategoryListActivity.SPECIALS) }
         setupBottomNav()
         binding.btnTentarNovamente.setOnClickListener { load() }
         load()
@@ -80,6 +84,7 @@ class SearchActivity : AppCompatActivity() {
                 false
             }
         }
+
         binding.etBuscarSteam.doAfterTextChanged { text ->
             if (text.isNullOrBlank() && currentQuery.isNotBlank()) {
                 currentQuery = ""
@@ -166,7 +171,7 @@ class SearchActivity : AppCompatActivity() {
                 newReleasesAdapter.submitList(newReleases)
                 specialsAdapter.submitList(specials)
 
-                binding.tvMaisJogados.isVisible = mostPlayed.isNotEmpty()
+                binding.headerMaisJogados.isVisible = mostPlayed.isNotEmpty()
                 binding.recyclerMostPlayed.isVisible = mostPlayed.isNotEmpty()
 
                 val hasGames = mostPlayed.isNotEmpty() ||
@@ -247,6 +252,13 @@ class SearchActivity : AppCompatActivity() {
         startActivity(
             Intent(this, DetailActivity::class.java)
                 .putExtra(DetailActivity.EXTRA_STEAM_APP_ID, game.id)
+        )
+    }
+
+    private fun openCategory(category: String) {
+        startActivity(
+            Intent(this, CategoryListActivity::class.java)
+                .putExtra(CategoryListActivity.EXTRA_CATEGORY, category)
         )
     }
 }

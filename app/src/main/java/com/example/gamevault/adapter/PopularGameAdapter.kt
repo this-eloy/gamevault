@@ -14,6 +14,7 @@ import java.util.Currency
 import java.util.Locale
 
 class PopularGameAdapter(
+    private val grid: Boolean = false,
     private val onClick: (FeaturedGame) -> Unit
 ) : RecyclerView.Adapter<PopularGameAdapter.VH>() {
 
@@ -21,9 +22,19 @@ class PopularGameAdapter(
 
     inner class VH(val binding: ItemPopularGameBinding) : RecyclerView.ViewHolder(binding.root)
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) = VH(
-        ItemPopularGameBinding.inflate(LayoutInflater.from(parent.context), parent, false)
-    )
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VH {
+        val holder = VH(
+            ItemPopularGameBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+        )
+        if (grid) {
+            val margin = (4 * parent.resources.displayMetrics.density).toInt()
+            holder.binding.root.layoutParams = RecyclerView.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            ).apply { setMargins(margin, margin, margin, margin) }
+        }
+        return holder
+    }
 
     override fun onBindViewHolder(holder: VH, position: Int) {
         val game = items[position]
