@@ -82,6 +82,20 @@ Possibilidade de cadastrar um jogo manualmente, filtros na tela inicial e reform
 - **Commit 13** — Leslie (this-eloy): catalogar jogo manualmente e filtros na home page.
 - **Commit 14** — Leslie (this-eloy): mudança na exibição dos jogos e opção de ver todos os jogos de cada seção do perfil.
 
+### 29/11/2026 — Busca, configuração de Steam ID e ajustes visuais
+
+Criação da página e da área de busca de jogos na Steam, além da tela inicial para configurar o Steam ID. Também foram feitos ajustes nos temas de cores, no posicionamento dos cards na aba de busca e adicionada a opção de ver todos os jogos em cada seção da busca, junto com a documentação do histórico no README.
+
+- **Commit 15** — Leslie (this-eloy): adição do histórico de evolução do projeto no README.
+- **Commit 16** — Fábio (tyt2222): criação da página de busca.
+- **Commit 17** — Fábio (tyt2222): implementação da área de busca.
+- **Commit 18** — Fábio (tyt2222): criação da tela de configuração do Steam ID.
+- **Commit 19** — Fábio (tyt2222): reformulação (rework) do fluxo de Steam ID.
+- **Commit 20** — Fábio (tyt2222): remoção dos hashes de commit do README.
+- **Commit 21** — Leslie (this-eloy): ajuste nos temas de cor e no posicionamento dos jogos na tela de busca.
+- **Commit 22** — Leslie (this-eloy): adição da opção "ver todos" nas seções da aba de busca.
+- **Commit 23** — Leslie (this-eloy): atualização do readme
+
 ---
 
 ## Como executar
