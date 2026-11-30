@@ -1,3 +1,5 @@
+# STEAM ID = 76561198205839835
+
 # Gerenciador de Jogos
 
 Aplicativo Android para gerenciar coleções de jogos, inspirado no [Backloggd](https://www.backloggd.com/).
