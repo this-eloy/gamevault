@@ -11,4 +11,10 @@
     <color name="cor_secundaria">#FFE32F21</color>
     <color name="cor_sobre_secundaria">#FFE4DED0</color>
     <color name="estrela">#FFFBBF24</color>
+
+    <color name="capa_texto">#FFFFFFFF</color>
+    <color name="capa_sombra">#FF000000</color>
+    <color name="capa_gradiente_inicio">#CC000000</color>
+    <color name="capa_gradiente_fim">#00000000</color>
+    <color name="capa_botao_fundo">#99000000</color>
 </resources>

@@ -47,11 +47,11 @@
             android:layout_marginTop="6dp"
             android:ellipsize="end"
             android:maxLines="2"
-            android:shadowColor="#000000"
+            android:shadowColor="@color/capa_sombra"
             android:shadowDx="0"
             android:shadowDy="1"
             android:shadowRadius="4"
-            android:textColor="#FFFFFF"
+            android:textColor="@color/capa_texto"
             android:textSize="11sp"
             android:textStyle="bold"
             app:layout_constraintEnd_toEndOf="@id/imgGame"
@@ -83,7 +83,7 @@
             android:visibility="gone"
             app:layout_constraintBottom_toBottomOf="@id/imgGame"
             app:layout_constraintEnd_toEndOf="@id/imgGame"
-            app:tint="#FFFFFF" />
+            app:tint="@color/capa_texto" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
